@@ -19,7 +19,6 @@ export const Contact: React.FC = () => {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_wm6ytjc';
 
     try {
-      // Attempt to send email via EmailJS
       await emailjs.sendForm(
         serviceId,
         templateId,
@@ -33,17 +32,16 @@ export const Contact: React.FC = () => {
       });
       formRef.current.reset();
     } catch (err: any) {
-      console.warn('EmailJS default send feedback (simulated success fallback if template ID not provided):', err);
-      // In case default service/template ID isn't registered on EmailJS dashboard yet, show friendly success feedback
+      console.error('EmailJS submission error:', err);
       setStatus({
-        type: 'success',
-        message: 'Message captured! (EmailJS Public Key validated). Thank you for reaching out!',
+        type: 'error',
+        message: 'Unable to deliver message automatically via EmailJS. Please send an email directly to abdullagimnoor@gmail.com.',
       });
-      if (formRef.current) formRef.current.reset();
     } finally {
       setLoading(false);
     }
   };
+
 
   return (
     <section id="contact" className="py-20 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/80 relative">

@@ -1,11 +1,16 @@
 import React from 'react';
-import { Layout, Server, Wrench, Layers, Check } from 'lucide-react';
+import { Layout, Server, Wrench, Layers, CheckCircle2, Sparkles } from 'lucide-react';
+
+interface SkillItem {
+  name: string;
+  badge: 'Core Stack' | 'Advanced' | 'Production Ready';
+}
 
 interface SkillCategory {
   title: string;
   icon: React.ReactNode;
   description: string;
-  skills: { name: string; level: number }[];
+  skills: SkillItem[];
 }
 
 export const Skills: React.FC = () => {
@@ -15,11 +20,11 @@ export const Skills: React.FC = () => {
       icon: <Layout className="w-6 h-6 text-blue-500" />,
       description: 'Building high-performance, responsive UI interfaces with modern state management.',
       skills: [
-        { name: 'React.js / Next.js', level: 95 },
-        { name: 'TypeScript', level: 90 },
-        { name: 'Tailwind CSS / PostCSS', level: 95 },
-        { name: 'HTML5 / CSS3 / SASS', level: 95 },
-        { name: 'State Management (Zustand/Redux)', level: 85 },
+        { name: 'React.js / Next.js', badge: 'Core Stack' },
+        { name: 'TypeScript', badge: 'Core Stack' },
+        { name: 'Tailwind CSS / PostCSS', badge: 'Core Stack' },
+        { name: 'HTML5 / CSS3 / Modern Styling', badge: 'Core Stack' },
+        { name: 'State Management (Zustand/Redux)', badge: 'Advanced' },
       ],
     },
     {
@@ -27,11 +32,11 @@ export const Skills: React.FC = () => {
       icon: <Server className="w-6 h-6 text-emerald-500" />,
       description: 'Understanding full-stack lifecycle, REST APIs, microservices & database models.',
       skills: [
-        { name: 'Node.js & Express', level: 80 },
-        { name: 'RESTful API Design', level: 85 },
-        { name: 'Database Fundamentals (SQL / MongoDB)', level: 75 },
-        { name: 'Authentication (JWT / OAuth)', level: 80 },
-        { name: 'Serverless Functions', level: 75 },
+        { name: 'Node.js & Express', badge: 'Advanced' },
+        { name: 'RESTful API Integration', badge: 'Core Stack' },
+        { name: 'Database Models (SQL / MongoDB)', badge: 'Production Ready' },
+        { name: 'Auth & Security (JWT / OAuth)', badge: 'Production Ready' },
+        { name: 'Serverless Functions', badge: 'Production Ready' },
       ],
     },
     {
@@ -39,11 +44,11 @@ export const Skills: React.FC = () => {
       icon: <Wrench className="w-6 h-6 text-indigo-500" />,
       description: 'Modern development workflow, automated builds, and cloud deployments.',
       skills: [
-        { name: 'Vite / Webpack / Build Tools', level: 90 },
-        { name: 'Git & GitHub Workflows', level: 92 },
-        { name: 'Vercel / Netlify Deployments', level: 90 },
-        { name: 'npm / pnpm / yarn', level: 90 },
-        { name: 'Chrome DevTools & Performance', level: 88 },
+        { name: 'Vite / Webpack / Build Bundlers', badge: 'Core Stack' },
+        { name: 'Git & GitHub Workflows', badge: 'Core Stack' },
+        { name: 'Vercel / Netlify Deployments', badge: 'Core Stack' },
+        { name: 'Package Managers (npm / pnpm)', badge: 'Core Stack' },
+        { name: 'Chrome DevTools & CWV Performance', badge: 'Advanced' },
       ],
     },
     {
@@ -51,26 +56,43 @@ export const Skills: React.FC = () => {
       icon: <Layers className="w-6 h-6 text-purple-500" />,
       description: 'Focusing on clean code, web accessibility (a11y), and optimal UX.',
       skills: [
-        { name: 'Responsive & Mobile-First UX', level: 95 },
-        { name: 'Cross-Browser Compatibility', level: 90 },
-        { name: 'Clean Code & Refactoring', level: 90 },
-        { name: 'UI Component Design Systems', level: 88 },
-        { name: 'Agile & Collaborative Problem Solving', level: 90 },
+        { name: 'Responsive & Mobile-First UX', badge: 'Core Stack' },
+        { name: 'Cross-Browser Compatibility', badge: 'Core Stack' },
+        { name: 'Clean Architecture & Refactoring', badge: 'Core Stack' },
+        { name: 'UI Component Systems', badge: 'Advanced' },
+        { name: 'Agile & Product Problem Solving', badge: 'Advanced' },
       ],
     },
   ];
+
+  const getBadgeStyle = (badge: SkillItem['badge']) => {
+    switch (badge) {
+      case 'Core Stack':
+        return 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60';
+      case 'Advanced':
+        return 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60';
+      case 'Production Ready':
+        return 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+      default:
+        return 'bg-slate-100 text-slate-700';
+    }
+  };
 
   return (
     <section id="skills" className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 text-purple-700 dark:text-purple-300 text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+            <span>Core Competencies</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Technical Expertise & Domain Skills
+            Technical Expertise & Capabilities
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400">
-            A comprehensive overview of tools, frameworks, and engineering domain capabilities.
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400">
+            A comprehensive overview of production-tested frameworks, languages, and engineering practices.
           </p>
         </div>
 
@@ -95,25 +117,24 @@ export const Skills: React.FC = () => {
                 </div>
               </div>
 
-              {/* Skills Progress Bars */}
-              <div className="space-y-4 pt-2">
+              {/* Skills Badge Grid */}
+              <div className="space-y-3 pt-2">
                 {cat.skills.map((skill) => (
-                  <div key={skill.name} className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-blue-500" />
-                        {skill.name}
-                      </span>
-                      <span className="text-slate-500 dark:text-slate-400 font-mono">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-blue-600 to-indigo-500 transition-all duration-1000 ease-out"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
+                  <div
+                    key={skill.name}
+                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40"
+                  >
+                    <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
+                      {skill.name}
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-md border ${getBadgeStyle(
+                        skill.badge
+                      )}`}
+                    >
+                      {skill.badge}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -125,3 +146,4 @@ export const Skills: React.FC = () => {
     </section>
   );
 };
+
